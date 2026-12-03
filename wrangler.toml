@@ -24,6 +24,8 @@ PUSH_TYPES = "maintain,patchnote,report,event"
 FULL_SCAN_INTERVAL_MINUTES = "10"
 # 單次執行最多推幾則，多的留到下一輪（避免撞到 Discord 速率限制與 Workers 子請求上限）
 MAX_POSTS_PER_RUN = "8"
+# 同樣的錯誤多久內不重複通知到 ERROR_WEBHOOK_URL（分鐘）
+ALERT_COOLDOWN_MINUTES = "60"
 
 # 以下用 secret 設定，不要寫在這裡：
 #   npx wrangler secret put DISCORD_WEBHOOK_URL             （必填，預設頻道）
@@ -31,5 +33,6 @@ MAX_POSTS_PER_RUN = "8"
 #   npx wrangler secret put DISCORD_WEBHOOK_URL_PATCHNOTE   （選填）
 #   npx wrangler secret put DISCORD_WEBHOOK_URL_REPORT      （選填）
 #   npx wrangler secret put DISCORD_WEBHOOK_URL_EVENT       （選填）
+#   npx wrangler secret put ERROR_WEBHOOK_URL               （選填，執行出錯時通知到這個頻道）
 # 選填的身分組提及，例如 "<@&123456789012345678>"，也可以放在 [vars]：
 #   MENTION_MAINTAIN / MENTION_PATCHNOTE / MENTION_REPORT / MENTION_EVENT

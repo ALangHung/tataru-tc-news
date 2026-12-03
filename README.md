@@ -110,6 +110,7 @@ npx wrangler kv key list --binding STATE --remote
 | `PUSH_TYPES` | `maintain,patchnote,report,event` | 要推播的類型；拿掉的類型會直接記成已讀 |
 | `FULL_SCAN_INTERVAL_MINUTES` | `10` | 每幾分鐘完整巡一次官網；要是 `[triggers]` cron 間隔（2 分鐘）的倍數 |
 | `MAX_POSTS_PER_RUN` | `8` | 單次最多推幾則 |
+| `ALERT_COOLDOWN_MINUTES` | `60` | 同樣的錯誤多久內不重複通知（分鐘） |
 
 Secrets（`npx wrangler secret put <名稱>`）：
 
@@ -117,9 +118,25 @@ Secrets（`npx wrangler secret put <名稱>`）：
 |---|---|
 | `DISCORD_WEBHOOK_URL` | **必填**，預設推播頻道 |
 | `DISCORD_WEBHOOK_URL_MAINTAIN` / `_PATCHNOTE` / `_REPORT` / `_EVENT` | 選填，依類型分流到不同頻道；沒設就用預設頻道 |
+| `ERROR_WEBHOOK_URL` | 選填，執行出錯時通知到這個頻道，見下方「錯誤通知」 |
 
 身分組提及（選填，可放 `[vars]`）：`MENTION_MAINTAIN = "<@&身分組ID>"` 等，鍵名同上。
 只會提及這裡明確寫的身分組，不會觸發 `@everyone`。
+
+## 錯誤通知
+
+設定 `ERROR_WEBHOOK_URL` 後，執行出錯時會把錯誤訊息推到那個頻道（建議用只有管理者看得到的頻道）：
+
+```
+⚠️ tataru-tc-news 執行錯誤（full，2026-12-03 10:20）
+- [news] https://www.ffxiv.com.tw/web/news/news_list.aspx?category=1：HTTP 503
+```
+
+- 通知的錯誤包含：列表頁抓取失敗或解析出 0 筆、推播到 Discord 失敗、沒設定 `DISCORD_WEBHOOK_URL`，以及程式本身意外中斷。
+- 同樣的錯誤在 `ALERT_COOLDOWN_MINUTES`（預設 60 分鐘）內只通知一次，避免官網掛掉時每 10 分鐘洗一則；錯誤內容改變就馬上通知。
+- 出錯之後，下一次完整巡官網沒有錯誤時推一則「✅ 已恢復正常」。
+- 上次通知的狀態存在 KV 的 `alert:last`。
+- 抓單篇公告內容頁失敗不算錯誤，只寫進 log，因為下一輪會自動重試。
 
 ## HTTP 端點
 
@@ -140,7 +157,7 @@ npm run dev         # wrangler dev；把 .dev.vars.example 複製成 .dev.vars �
 
 ### 重新推播／重置
 
-已推播清單存在 KV 的 `seen:news`、`seen:patchnote`，維護追蹤清單在 `tracking:maintain`。刪掉 `seen:*` 的某個鍵，該來源就會回到「第一次執行」狀態：
+已推播清單存在 KV 的 `seen:news`、`seen:patchnote`，維護追蹤清單在 `tracking:maintain`，錯誤通知狀態在 `alert:last`。刪掉 `seen:*` 的某個鍵，該來源就會回到「第一次執行」狀態：
 
 ```powershell
 npx wrangler kv key delete --binding STATE --remote "seen:news"

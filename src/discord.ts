@@ -24,7 +24,7 @@ export function buildMessage(post: Post, mention?: string): DiscordMessage {
   };
 }
 
-function envString(env: Env, name: string): string | undefined {
+export function envString(env: Env, name: string): string | undefined {
   const v = env[name];
   return typeof v === "string" && v.trim() ? v.trim() : undefined;
 }

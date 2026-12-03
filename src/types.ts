@@ -52,5 +52,9 @@ export interface Env {
   MAX_POSTS_PER_RUN?: string;
   FULL_SCAN_INTERVAL_MINUTES?: string;
   DISCORD_WEBHOOK_URL: string;
+  /** 選填：執行出錯時通知的 webhook */
+  ERROR_WEBHOOK_URL?: string;
+  /** 選填：同樣的錯誤多久內不重複通知（分鐘），預設 60 */
+  ALERT_COOLDOWN_MINUTES?: string;
   [key: string]: unknown;
 }

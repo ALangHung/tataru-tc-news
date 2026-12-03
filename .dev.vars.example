@@ -1,4 +1,5 @@
 # 複製成 .dev.vars 給 `npm run dev`（wrangler dev）使用；.dev.vars 已在 .gitignore
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/xxx/yyy
 # DISCORD_WEBHOOK_URL_MAINTAIN=https://discord.com/api/webhooks/xxx/zzz
+# ERROR_WEBHOOK_URL=https://discord.com/api/webhooks/xxx/err
 # MENTION_MAINTAIN=<@&123456789012345678>
