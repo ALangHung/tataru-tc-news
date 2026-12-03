@@ -1,0 +1,21 @@
+{
+  "name": "tataru-tc-news",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FINAL FANTASY XIV 繁體中文版官網公告／活動 → Discord 推播（Cloudflare Workers）",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "tsx scripts/preview.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.170.0"
+  }
+}

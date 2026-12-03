@@ -1,0 +1,35 @@
+name = "tataru-tc-news"
+main = "src/index.ts"
+compatibility_date = "2026-11-25"
+
+# 每 2 分鐘觸發一次：
+#   - 每次都檢查追蹤中的遊戲維護公告是否已開機（沒有追蹤中的公告就不連官網）
+#   - 分鐘數是 FULL_SCAN_INTERVAL_MINUTES 的倍數時，順便完整巡一次官網找新公告
+# 改這裡的間隔時，FULL_SCAN_INTERVAL_MINUTES 要是它的倍數
+[triggers]
+crons = ["*/2 * * * *"]
+
+# 記錄「已推播過哪些項目」的 KV。
+# 先執行：npx wrangler kv namespace create STATE
+# 再把輸出的 id 貼到下面。
+[[kv_namespaces]]
+binding = "STATE"
+id = "1c3888faa8bd4a7f8184b20c4c878589"
+
+[vars]
+# 要推播的類型，逗號分隔：
+#   maintain（維護公告）、patchnote（更新筆記）、report（營運報告）、event（活動公告）
+PUSH_TYPES = "maintain,patchnote,report,event"
+# 每幾分鐘完整巡一次官網（找新公告）；要是上面 cron 間隔的倍數
+FULL_SCAN_INTERVAL_MINUTES = "10"
+# 單次執行最多推幾則，多的留到下一輪（避免撞到 Discord 速率限制與 Workers 子請求上限）
+MAX_POSTS_PER_RUN = "8"
+
+# 以下用 secret 設定，不要寫在這裡：
+#   npx wrangler secret put DISCORD_WEBHOOK_URL             （必填，預設頻道）
+#   npx wrangler secret put DISCORD_WEBHOOK_URL_MAINTAIN    （選填，維護公告改推到別的頻道）
+#   npx wrangler secret put DISCORD_WEBHOOK_URL_PATCHNOTE   （選填）
+#   npx wrangler secret put DISCORD_WEBHOOK_URL_REPORT      （選填）
+#   npx wrangler secret put DISCORD_WEBHOOK_URL_EVENT       （選填）
+# 選填的身分組提及，例如 "<@&123456789012345678>"，也可以放在 [vars]：
+#   MENTION_MAINTAIN / MENTION_PATCHNOTE / MENTION_REPORT / MENTION_EVENT
