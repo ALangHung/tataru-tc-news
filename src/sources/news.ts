@@ -17,6 +17,9 @@ export const REPORT_RE = /第\s*([IVXLC]+|\d+)\s*回\s*營運(?:團隊)?報告/;
  */
 export const NON_GAME_MAINTENANCE_RE = /官網|網站|金流|GASH|會員系統|信用卡|商城/i;
 
+/** 商城公告：標題含「折扣」，例如「水晶商城週年紀念折扣」（官網放在「其他」分類） */
+export const SHOP_RE = /折扣/;
+
 /**
  * 解析最新消息列表頁，只留下要推播的類型。每則公告的結構大致是：
  *
@@ -29,6 +32,8 @@ export const NON_GAME_MAINTENANCE_RE = /官網|網站|金流|GASH|會員系統|�
  *   </div>
  *
  * 分類（type class）：event 活動、update 更新、maintain 維護、other 其他
+ *
+ * 判斷順序：營運報告（看標題，不分分類）→ 維護分類 → 商城（看標題，不分分類）→ 活動分類
  */
 export function parseNewsList(html: string): FeedItem[] {
   const items: FeedItem[] = [];
@@ -50,6 +55,8 @@ export function parseNewsList(html: string): FeedItem[] {
     } else if (category === "maintain") {
       if (NON_GAME_MAINTENANCE_RE.test(title)) continue;
       type = "maintain";
+    } else if (SHOP_RE.test(title)) {
+      type = "shop";
     } else if (category === "event") {
       type = "event";
     } else {

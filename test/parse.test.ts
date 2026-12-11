@@ -28,7 +28,7 @@ const news = (type: FeedItem["type"], title: string, id = "X"): FeedItem => ({
 });
 
 describe("parseNewsList", () => {
-  it("只留遊戲維護、活動與營運報告，營運報告用回數當鍵", () => {
+  it("只留遊戲維護、活動、營運報告與商城折扣，營運報告用回數當鍵", () => {
     const html =
       item(290, "maintain", "M1", "12/22 臨時維護") +
       item(289, "maintain", "W1", "12/8 官網維護作業") +
@@ -37,12 +37,15 @@ describe("parseNewsList", () => {
       item(288, "event", "E1", "12/10 免費登入活動") +
       item(278, "update", "U1", "7.3Patch開放更新") +
       item(191, "other", "O1", "反詐騙宣導") +
+      item(285, "other", "D1", "水晶商城週年紀念折扣") +
+      item(273, "other", "N1", "12/01 商城新品上架") +
       item(200, "other", "R1", "第IX回 營運團隊報告預告") +
       item(201, "event", "R2", "11/13 第X回 營運團隊報告");
     const items = parseNewsList(html);
     expect(items.map((i) => [i.type, i.key, i.order])).toEqual([
       ["maintain", "M1", 290],
       ["event", "E1", 288],
+      ["shop", "D1", 285],
       ["report", "report:IX", 200],
       ["report", "report:X", 201],
     ]);
@@ -135,6 +138,13 @@ describe("formatPost（使用者給的範例）", () => {
     const post = formatPost(news("event", "06/30 莫古莫古★大收集～與幻想邂逅～"), detail);
     expect(buildMessage(post).content).toBe(
       "[06/30 莫古莫古★大收集～與幻想邂逅～](https://event.ffxiv.com.tw/2026/mogmog-collection_phantasmagoria/)",
+    );
+  });
+
+  it("商城公告：標題照原樣，連到公告本身", () => {
+    const post = formatPost(news("shop", "水晶商城週年紀念折扣", "mP19Ge6bea"), parseNewsDetail(article("<p>12/10～12/28</p>")));
+    expect(buildMessage(post).content).toBe(
+      "[水晶商城週年紀念折扣](https://www.ffxiv.com.tw/web/news/news_content.aspx?id=mP19Ge6bea)",
     );
   });
 

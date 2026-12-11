@@ -29,7 +29,7 @@ function parseTypes(value: unknown): Set<PushType> {
 /** 推播類型 → 需要的來源 */
 function sourcesFor(types: Set<PushType>): SourceKey[] {
   const sources: SourceKey[] = [];
-  if (types.has("maintain") || types.has("report") || types.has("event")) sources.push("news");
+  if (types.has("maintain") || types.has("report") || types.has("event") || types.has("shop")) sources.push("news");
   if (types.has("patchnote")) sources.push("patchnote");
   return sources;
 }

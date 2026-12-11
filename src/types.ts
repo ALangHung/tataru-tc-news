@@ -2,9 +2,9 @@
 export type SourceKey = "news" | "patchnote";
 
 /** 推播類型 */
-export type PushType = "maintain" | "patchnote" | "report" | "event";
+export type PushType = "maintain" | "patchnote" | "report" | "event" | "shop";
 
-export const PUSH_TYPES: readonly PushType[] = ["maintain", "patchnote", "report", "event"];
+export const PUSH_TYPES: readonly PushType[] = ["maintain", "patchnote", "report", "event", "shop"];
 
 /** 抓取後統一的項目格式 */
 export interface FeedItem {

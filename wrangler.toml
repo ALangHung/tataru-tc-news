@@ -18,8 +18,8 @@ id = "1c3888faa8bd4a7f8184b20c4c878589"
 
 [vars]
 # 要推播的類型，逗號分隔：
-#   maintain（維護公告）、patchnote（更新筆記）、report（營運報告）、event（活動公告）
-PUSH_TYPES = "maintain,patchnote,report,event"
+#   maintain（維護公告）、patchnote（更新筆記）、report（營運報告）、event（活動公告）、shop（商城公告）
+PUSH_TYPES = "maintain,patchnote,report,event,shop"
 # 每幾分鐘完整巡一次官網（找新公告）；要是上面 cron 間隔的倍數
 FULL_SCAN_INTERVAL_MINUTES = "10"
 # 單次執行最多推幾則，多的留到下一輪（避免撞到 Discord 速率限制與 Workers 子請求上限）
@@ -33,6 +33,7 @@ ALERT_COOLDOWN_MINUTES = "60"
 #   npx wrangler secret put DISCORD_WEBHOOK_URL_PATCHNOTE   （選填）
 #   npx wrangler secret put DISCORD_WEBHOOK_URL_REPORT      （選填）
 #   npx wrangler secret put DISCORD_WEBHOOK_URL_EVENT       （選填）
+#   npx wrangler secret put DISCORD_WEBHOOK_URL_SHOP        （選填）
 #   npx wrangler secret put ERROR_WEBHOOK_URL               （選填，執行出錯時通知到這個頻道）
 # 選填的身分組提及，例如 "<@&123456789012345678>"，也可以放在 [vars]：
-#   MENTION_MAINTAIN / MENTION_PATCHNOTE / MENTION_REPORT / MENTION_EVENT
+#   MENTION_MAINTAIN / MENTION_PATCHNOTE / MENTION_REPORT / MENTION_EVENT / MENTION_SHOP

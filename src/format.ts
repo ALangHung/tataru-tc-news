@@ -5,6 +5,7 @@
  *   更新筆記  「7.15版本更新筆記」            → 照原樣
  *   營運報告  「第IX回 營運團隊報告預告」      → 「07/10 第IX次營運報告」
  *   活動公告  「12/4 星芒祭 PART1 …」        → 「12/04 星芒祭 PART1 …」（其餘照原樣，連到活動頁）
+ *   商城公告  「水晶商城週年紀念折扣」          → 照原樣（只整理開頭日期），連到公告本身
  *
  * 日期一律統一成補零的 MM/DD。
  */
@@ -125,6 +126,9 @@ export function formatPost(item: FeedItem, detail?: NewsDetail): Post {
         title: simplifyEventTitle(item.title),
         url: findEventPage(detail?.links ?? []) ?? item.url,
       };
+    }
+    case "shop": {
+      return { type: item.type, title: simplifyEventTitle(item.title), url: item.url };
     }
   }
 }

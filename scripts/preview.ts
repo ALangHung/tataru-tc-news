@@ -27,7 +27,7 @@ const env: Env = {
   MAX_POSTS_PER_RUN: opt("max") ?? "30",
 };
 
-const LABEL = { maintain: "維護公告", patchnote: "更新筆記", report: "營運報告", event: "活動公告" } as const;
+const LABEL = { maintain: "維護公告", patchnote: "更新筆記", report: "營運報告", event: "活動公告", shop: "商城公告" } as const;
 
 const report = await run(env, { dryRun: true });
 for (const { post, message } of report.preview) {

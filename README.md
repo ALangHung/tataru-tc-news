@@ -1,6 +1,6 @@
 # tataru-tc-news
 
-定時巡 [FINAL FANTASY XIV 繁體中文版官網](https://www.ffxiv.com.tw/web/index.aspx)，有新的維護公告、更新筆記、營運報告、活動公告就推到 Discord 頻道。
+定時巡 [FINAL FANTASY XIV 繁體中文版官網](https://www.ffxiv.com.tw/web/index.aspx)，有新的維護公告、更新筆記、營運報告、活動公告、商城折扣就推到 Discord 頻道。
 跑在 **Cloudflare Workers**（Cron Trigger + KV），不需要自己的主機，免費方案就夠用。
 
 ## 推播內容與格式
@@ -14,6 +14,7 @@
 | 更新筆記 | `patchnote` | [7.15版本更新筆記](https://www.ffxiv.com.tw/web/special/patchnote_log/patch_7.15_notes.html) | [更新筆記總覽頁](https://www.ffxiv.com.tw/web/special/patchnote_log/index.html)，標題照總覽頁上的官方文字 |
 | 營運報告 | `report` | [07/10 第IX次營運報告](https://www.ffxiv.com.tw/web/news/news_content.aspx?id=mPPbN7Y5lm) | 標題含「第N回 營運團隊報告」的公告（不分分類）。日期取內文的直播時間；同一回的預告和報告只推一次 |
 | 活動公告 | `event` | [06/30 莫古莫古★大收集～與幻想邂逅～](https://event.ffxiv.com.tw/2026/mogmog-collection_phantasmagoria/) | 「活動公告」分類。標題照官網原樣（★、副標都保留），只把開頭日期統一補零；內文有活動特設頁就連到特設頁，沒有就連公告本身 |
+| 商城公告 | `shop` | [水晶商城週年紀念折扣](https://www.ffxiv.com.tw/web/news/news_content.aspx?id=mP19Ge6bea) | 標題含「折扣」的公告（不分分類，維護分類除外；官網多半放在「其他」）。標題照官網原樣，只把開頭日期統一補零，連到公告本身 |
 
 送到 Discord 的內容長這樣：
 
@@ -107,7 +108,7 @@ npx wrangler kv key list --binding STATE --remote
 
 | 變數 | 預設 | 說明 |
 |---|---|---|
-| `PUSH_TYPES` | `maintain,patchnote,report,event` | 要推播的類型；拿掉的類型會直接記成已讀 |
+| `PUSH_TYPES` | `maintain,patchnote,report,event,shop` | 要推播的類型；拿掉的類型會直接記成已讀 |
 | `FULL_SCAN_INTERVAL_MINUTES` | `10` | 每幾分鐘完整巡一次官網；要是 `[triggers]` cron 間隔（2 分鐘）的倍數 |
 | `MAX_POSTS_PER_RUN` | `8` | 單次最多推幾則 |
 | `ALERT_COOLDOWN_MINUTES` | `60` | 同樣的錯誤多久內不重複通知（分鐘） |
@@ -117,7 +118,7 @@ Secrets（`npx wrangler secret put <名稱>`）：
 | 名稱 | 說明 |
 |---|---|
 | `DISCORD_WEBHOOK_URL` | **必填**，預設推播頻道 |
-| `DISCORD_WEBHOOK_URL_MAINTAIN` / `_PATCHNOTE` / `_REPORT` / `_EVENT` | 選填，依類型分流到不同頻道；沒設就用預設頻道 |
+| `DISCORD_WEBHOOK_URL_MAINTAIN` / `_PATCHNOTE` / `_REPORT` / `_EVENT` / `_SHOP` | 選填，依類型分流到不同頻道；沒設就用預設頻道 |
 | `ERROR_WEBHOOK_URL` | 選填，執行出錯時通知到這個頻道，見下方「錯誤通知」 |
 
 身分組提及（選填，可放 `[vars]`）：`MENTION_MAINTAIN = "<@&身分組ID>"` 等，鍵名同上。
